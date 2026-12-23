@@ -1373,3 +1373,104 @@ section {
         gap: 1rem;
     }
 }
+
+/* ==========================================
+   POSTERS GALLERY SECTION
+   ========================================== */
+.posters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.poster-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.poster-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-gold);
+    box-shadow: 0 12px 35px rgba(201, 168, 76, 0.2);
+}
+
+.poster-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #080a0f;
+    overflow: hidden;
+}
+
+.poster-card[data-format="9_16"] .poster-img-wrap {
+    aspect-ratio: 9 / 16;
+}
+
+.poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.poster-card:hover .poster-img {
+    transform: scale(1.04);
+}
+
+.poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 10, 15, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1.5rem;
+}
+
+.poster-card:hover .poster-overlay {
+    opacity: 1;
+}
+
+.poster-info {
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    background: #0d0f17;
+}
+
+.poster-info h3 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.poster-info p {
+    font-size: 0.85rem;
+    color: var(--color-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    font-weight: 500;
+}
+
+.poster-tab.active {
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+}
+
+@media (max-width: 768px) {
+    .posters-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+    }
+}
+

@@ -331,6 +331,42 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             // Play from 1s directly as requested
         }
+    // 10. Poster Format Toggle (4:5 vs 9:16)
+    const posterTabs = document.querySelectorAll('.poster-tab');
+    const posterCards = document.querySelectorAll('.poster-card');
+
+    posterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const format = tab.dataset.format;
+            posterTabs.forEach(t => {
+                t.classList.remove('active');
+                t.classList.remove('btn-gold');
+                t.classList.add('btn-outline');
+            });
+            tab.classList.add('active');
+            tab.classList.add('btn-gold');
+            tab.classList.remove('btn-outline');
+
+            posterCards.forEach(card => {
+                card.setAttribute('data-format', format);
+                const img = card.querySelector('.poster-img');
+                const link = card.querySelector('.btn-download');
+                if (format === '9_16') {
+                    if (img) img.src = img.dataset.src916;
+                    if (link) {
+                        link.href = link.dataset.down916;
+                        link.setAttribute('download', link.getAttribute('download').replace('.jpg', '_Story.jpg'));
+                    }
+                } else {
+                    if (img) img.src = img.dataset.src45;
+                    if (link) {
+                        link.href = link.dataset.down45;
+                        link.setAttribute('download', link.getAttribute('download').replace('_Story.jpg', '.jpg'));
+                    }
+                }
+            });
+        });
     });
 
 });
+
