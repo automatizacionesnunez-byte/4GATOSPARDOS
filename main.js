@@ -402,16 +402,53 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 12. Autoplay Featured Promo Video on Scroll
+    // 12. Autoplay Featured Promo Video on Scroll (try with sound first, fallback to muted if browser blocks unmuted autoplay)
     const featuredVideo = document.getElementById('featured-promo-video');
+    const soundBtn = document.getElementById('featured-sound-btn');
+
     if (featuredVideo) {
+        let userInteracted = false;
+
+        const unlockSound = () => {
+            userInteracted = true;
+            if (featuredVideo.muted) {
+                featuredVideo.muted = false;
+                if (soundBtn) soundBtn.classList.add('is-hidden');
+            }
+        };
+
+        ['pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, unlockSound, { once: true, passive: true });
+        });
+
+        if (soundBtn) {
+            soundBtn.addEventListener('click', () => {
+                featuredVideo.muted = false;
+                featuredVideo.play().catch(() => {});
+                soundBtn.classList.add('is-hidden');
+            });
+        }
+
+        featuredVideo.addEventListener('volumechange', () => {
+            if (!featuredVideo.muted && soundBtn) {
+                soundBtn.classList.add('is-hidden');
+            }
+        });
+
         const promoObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    featuredVideo.muted = true;
+                    featuredVideo.muted = false;
                     const playPromise = featuredVideo.play();
                     if (playPromise !== undefined) {
-                        playPromise.catch(() => {});
+                        playPromise.catch(() => {
+                            // Si el navegador bloquea autoplay con sonido sin interacción previa, arranca en silencio y activa al primer toque
+                            featuredVideo.muted = true;
+                            if (soundBtn && !userInteracted) {
+                                soundBtn.classList.remove('is-hidden');
+                            }
+                            featuredVideo.play().catch(() => {});
+                        });
                     }
                 } else {
                     featuredVideo.pause();

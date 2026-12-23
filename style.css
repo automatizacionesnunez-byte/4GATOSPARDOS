@@ -689,8 +689,35 @@ section {
 }
 
 .video-featured-card {
+    position: relative;
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-gold);
+}
+
+.video-sound-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
+    border: 1px solid var(--color-gold);
+    background: rgba(10, 10, 10, 0.85);
+    color: var(--color-gold);
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.video-sound-btn:hover {
+    background: var(--color-gold);
+    color: #000;
+}
+
+.video-sound-btn.is-hidden {
+    display: none;
 }
 
 .video-featured-card video {
