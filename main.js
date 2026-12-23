@@ -402,5 +402,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 12. Autoplay Featured Promo Video on Scroll
+    const featuredVideo = document.getElementById('featured-promo-video');
+    if (featuredVideo) {
+        const promoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    featuredVideo.muted = true;
+                    const playPromise = featuredVideo.play();
+                    if (playPromise !== undefined) {
+                        playPromise.catch(() => {});
+                    }
+                } else {
+                    featuredVideo.pause();
+                }
+            });
+        }, { threshold: 0.35 });
+
+        promoObserver.observe(featuredVideo);
+    }
+
 });
 
