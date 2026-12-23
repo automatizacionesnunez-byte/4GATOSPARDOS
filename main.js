@@ -34,20 +34,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 3. Scroll Reveal Animations
+    document.documentElement.classList.add('js-ready');
     const observerOptions = {
-        threshold: 0.1
+        threshold: 0,
+        rootMargin: '0px 0px -20px 0px'
     };
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
+                revealObserver.unobserve(entry.target);
             }
         });
     }, observerOptions);
 
     document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .fadeInUp').forEach(el => {
-        revealObserver.observe(el);
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            el.classList.add('active');
+        } else {
+            revealObserver.observe(el);
+        }
     });
 
     // 4. Stats Counter Animation
@@ -331,6 +339,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             // Play from 1s directly as requested
         }
+    });
+
     // 10. Poster Format Toggle (4:5 vs 9:16)
     const posterTabs = document.querySelectorAll('.poster-tab');
     const posterCards = document.querySelectorAll('.poster-card');
