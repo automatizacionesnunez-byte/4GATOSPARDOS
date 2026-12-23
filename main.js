@@ -378,5 +378,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 11. Video Category Tabs
+    const videoTabs = document.querySelectorAll('.video-tab');
+    const videoCards = document.querySelectorAll('.video-grid .video-item[data-category]');
+
+    videoTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const filter = tab.dataset.videoFilter;
+            videoTabs.forEach(t => {
+                t.classList.remove('active', 'btn-gold');
+                t.classList.add('btn-outline');
+            });
+            tab.classList.add('active', 'btn-gold');
+            tab.classList.remove('btn-outline');
+
+            videoCards.forEach(card => {
+                const show = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('is-hidden', !show);
+                if (show) {
+                    card.classList.add('active');
+                }
+            });
+        });
+    });
+
 });
 
