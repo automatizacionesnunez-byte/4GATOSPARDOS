@@ -402,18 +402,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 12. Autoplay Featured Promo Video on Scroll (try with sound first, fallback to muted if browser blocks unmuted autoplay)
+    // 12. Autoplay Featured Promo Video on Scroll (solo la primera vez)
     const featuredVideo = document.getElementById('featured-promo-video');
-    const soundBtn = document.getElementById('featured-sound-btn');
 
     if (featuredVideo) {
-        let userInteracted = false;
+        let hasAutoplayed = false;
 
         const unlockSound = () => {
-            userInteracted = true;
-            if (featuredVideo.muted) {
+            if (!featuredVideo.paused && featuredVideo.muted) {
                 featuredVideo.muted = false;
-                if (soundBtn) soundBtn.classList.add('is-hidden');
             }
         };
 
@@ -421,36 +418,19 @@ document.addEventListener('DOMContentLoaded', () => {
             document.addEventListener(evt, unlockSound, { once: true, passive: true });
         });
 
-        if (soundBtn) {
-            soundBtn.addEventListener('click', () => {
-                featuredVideo.muted = false;
-                featuredVideo.play().catch(() => {});
-                soundBtn.classList.add('is-hidden');
-            });
-        }
-
-        featuredVideo.addEventListener('volumechange', () => {
-            if (!featuredVideo.muted && soundBtn) {
-                soundBtn.classList.add('is-hidden');
-            }
-        });
-
         const promoObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting && !hasAutoplayed) {
+                    hasAutoplayed = true;
                     featuredVideo.muted = false;
                     const playPromise = featuredVideo.play();
                     if (playPromise !== undefined) {
                         playPromise.catch(() => {
-                            // Si el navegador bloquea autoplay con sonido sin interacción previa, arranca en silencio y activa al primer toque
                             featuredVideo.muted = true;
-                            if (soundBtn && !userInteracted) {
-                                soundBtn.classList.remove('is-hidden');
-                            }
                             featuredVideo.play().catch(() => {});
                         });
                     }
-                } else {
+                } else if (!entry.isIntersecting && !featuredVideo.paused) {
                     featuredVideo.pause();
                 }
             });
