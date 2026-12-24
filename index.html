@@ -35,9 +35,10 @@
                 <ul class="nav-links nav-left">
                     <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
                     <li><a href="#generos" class="nav-link">Géneros</a></li>
-                </ul>
-                <ul class="nav-links nav-right">
                     <li><a href="#banda" class="nav-link">La Banda</a></li>
+                </ul>
+                <div class="nav-logo-spacer" aria-hidden="true"></div>
+                <ul class="nav-links nav-right">
                     <li><a href="#posters" class="nav-link">Posters</a></li>
                     <li><a href="#videos" class="nav-link">Vídeos</a></li>
                     <li><a href="#contacto" class="nav-link btn-nav"><span class="nav-emoji">🎷</span> Contratar</a></li>
@@ -268,72 +269,74 @@
 
             <!-- FILTROS POR CONCIERTO / ESCENARIO -->
             <div class="video-filter-tabs reveal-up" role="tablist" aria-label="Filtrar vídeos por escenario">
-                <button type="button" class="btn btn-gold video-tab active" data-video-filter="gran-teatro">Gran Teatro de Cáceres</button>
+                <button type="button" class="btn btn-gold video-tab active" data-video-filter="gran-teatro-oct">Gran Teatro · Escenario (Oct 2026)</button>
+                <button type="button" class="btn btn-outline video-tab" data-video-filter="gran-teatro-ventanas">Gran Teatro · Ventanas (Abr 2026)</button>
                 <button type="button" class="btn btn-outline video-tab" data-video-filter="alemania24">Sala Alemania 24</button>
                 <button type="button" class="btn btn-outline video-tab" data-video-filter="boogaloo-temas">Boogaloo &amp; Temas</button>
                 <button type="button" class="btn btn-outline video-tab" data-video-filter="all">Ver todos</button>
             </div>
 
             <div class="video-grid">
-                <div class="video-item reveal-up" data-category="gran-teatro">
-                    <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_oct2026_2.jpg">
-                        <source src="videos/reel_gran_teatro_octubre.mp4" type="video/mp4">
-                    </video>
-                    <p class="video-caption">Reel Gran Teatro de Cáceres</p>
-                </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_oct2026_1.jpg">
                         <source src="videos/gran_teatro_2026_1.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres (Oct 2026) · I</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · I</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_oct2026_3.jpg">
                         <source src="videos/gran_teatro_2026_2.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres (Oct 2026) · II</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · II</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_oct2026_4.jpg">
                         <source src="videos/gran_teatro_2026_3.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres (Oct 2026) · III</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · III</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
-                    <video controls preload="none" playsinline muted poster="img/gallery/gt_fachada_8.jpg">
-                        <source src="videos/gt_agua_de_beber.mp4" type="video/mp4">
-                    </video>
-                    <p class="video-caption">Agua de Beber · Fachada Gran Teatro</p>
-                </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_patio_butacas.jpg">
                         <source src="videos/gran_teatro_extra_1.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres · IV</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · IV</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_patio_butacas.jpg">
                         <source src="videos/gran_teatro_extra_2.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres · V</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · V</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
+                <div class="video-item reveal-up" data-category="gran-teatro-oct">
                     <video controls preload="none" playsinline muted poster="img/gallery/gran_teatro_patio_butacas.jpg">
                         <source src="videos/gran_teatro_extra_3.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres · VI</p>
+                    <p class="video-caption">Gran Teatro (Escenario · Oct 2026) · VI</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+
+                <div class="video-item reveal-up is-hidden" data-category="gran-teatro-ventanas">
+                    <video controls preload="none" playsinline muted poster="img/gallery/gt_fachada_4.jpg">
+                        <source src="videos/reel_gran_teatro_octubre.mp4" type="video/mp4">
+                    </video>
+                    <p class="video-caption">Reel Gran Teatro (Ventanas · Abr 2026)</p>
+                </div>
+                <div class="video-item reveal-up is-hidden" data-category="gran-teatro-ventanas">
+                    <video controls preload="none" playsinline muted poster="img/gallery/gt_fachada_8.jpg">
+                        <source src="videos/gt_agua_de_beber.mp4" type="video/mp4">
+                    </video>
+                    <p class="video-caption">Agua de Beber · Gran Teatro (Ventanas · Abr 2026)</p>
+                </div>
+                <div class="video-item reveal-up is-hidden" data-category="gran-teatro-ventanas">
+                    <video controls preload="none" playsinline muted poster="img/gallery/gt_fachada_7.jpg">
                         <source src="videos/video1.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres · VII</p>
+                    <p class="video-caption">Gran Teatro (Ventanas · Abr 2026) · I</p>
                 </div>
-                <div class="video-item reveal-up" data-category="gran-teatro">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                <div class="video-item reveal-up is-hidden" data-category="gran-teatro-ventanas">
+                    <video controls preload="none" playsinline muted poster="img/gallery/gt_fachada_5.jpg">
                         <source src="videos/video2.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Gran Teatro de Cáceres · VIII</p>
+                    <p class="video-caption">Gran Teatro (Ventanas · Abr 2026) · II</p>
                 </div>
 
                 <div class="video-item reveal-up is-hidden" data-category="alemania24">
@@ -368,43 +371,43 @@
                 </div>
 
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0121.jpg">
                         <source src="videos/promo_black_orpheus.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Black Orpheus · Directo</p>
+                    <p class="video-caption">Black Orpheus · Sala Boogaloo</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0125.jpg">
                         <source src="videos/promo_blue_bossa.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Blue Bossa · Directo</p>
+                    <p class="video-caption">Blue Bossa · Sala Boogaloo</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0140.jpg">
                         <source src="videos/promo_fly_me_to_the_moon.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Fly Me to the Moon · Directo</p>
+                    <p class="video-caption">Fly Me to the Moon · Sala Boogaloo</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0158.jpg">
                         <source src="videos/promo_love.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">L-O-V-E · Directo</p>
+                    <p class="video-caption">L-O-V-E · Sala Boogaloo</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0169.jpg">
                         <source src="videos/promo_smooth_operator.mp4" type="video/mp4">
                     </video>
-                    <p class="video-caption">Smooth Operator · Directo</p>
+                    <p class="video-caption">Smooth Operator · Sala Boogaloo</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0092.jpg">
                         <source src="videos/bogaloo1.mp4#t=1" type="video/mp4">
                     </video>
                     <p class="video-caption">Directo en Boogaloo I</p>
                 </div>
                 <div class="video-item reveal-up is-hidden" data-category="boogaloo-temas">
-                    <video controls preload="none" playsinline muted poster="img/logo.jpg">
+                    <video controls preload="none" playsinline muted poster="img/gallery/dsc_0093.jpg">
                         <source src="videos/bogaloo2.mp4#t=1" type="video/mp4">
                     </video>
                     <p class="video-caption">Directo en Boogaloo II</p>
